@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.ioopm.calculator.ast.*;
 
+import java.util.LinkedList;
+
 public class EvaluateTests {
 
     @Test
@@ -270,5 +272,85 @@ public class EvaluateTests {
         double result = visitor.evaluate(sub, vars).getValue();
 
         assertTrue(result == 323, "Expected: 323, Got: " + result); 
+    }
+
+    @Test
+    public void testConditional() {
+        Environment vars = new Environment();
+        EvaluationVisitor visitor = new EvaluationVisitor();
+
+        SymbolicExpression const5 = new Constant(5);
+        SymbolicExpression x = new Variable("x");
+        SymbolicExpression const7 = new Constant(7);
+        SymbolicExpression y = new Variable("y");
+
+        SymbolicExpression x5 = new Assignment(const5, x);
+        SymbolicExpression y7 = new Assignment(const7, y);
+
+        Scope scope1 = new Scope(new Addition(new Constant(1), new Constant(3)));
+        Scope scope2 = new Scope(new Addition(new Constant(2), new Constant(8)));
+
+        SymbolicExpression cond1 = new Conditional(x5, y7, "<", scope1, scope2);
+        SymbolicExpression cond2 = new Conditional(x5, y7, ">", scope1, scope2);
+
+        double result1 = visitor.evaluate(cond1, vars).getValue(); 
+        double result2 = visitor.evaluate(cond2, vars).getValue();
+        
+        assertTrue(result1 == 4, "Expected 4, Got: " + result1);
+        assertTrue(result2 == 10, "Expected 10, Got: " + result2);
+    }
+
+    @Test 
+    public void testScope() {
+        Environment vars = new Environment();
+        EvaluationVisitor visitor = new EvaluationVisitor();
+
+        SymbolicExpression const3 = new Constant(4);
+        SymbolicExpression x = new Variable("x");
+        SymbolicExpression scope1 = new Scope(new Assignment(new Addition(const3, x), x));
+
+        SymbolicExpression scope2 = new Scope(new Addition(new Assignment(new Addition(new Constant(2), x), x), scope1));
+
+        SymbolicExpression x1 = new Assignment(new Constant(1), x);
+
+        SymbolicExpression add = new Addition(x1, scope2);
+
+        double result = visitor.evaluate(add, vars).getValue();
+        
+        assertTrue(result == 11, "Expected 11, Got: " + result);
+    }
+
+    @Test
+    public void testFunctions() {
+        Environment vars = new Environment();
+        EvaluationVisitor visitor = new EvaluationVisitor();
+
+        SymbolicExpression x = new Variable("x");
+        SymbolicExpression y = new Variable("y");
+
+        Variable add = new Variable("add");
+
+        LinkedList<Variable> par = new LinkedList<Variable>();
+        par.addLast((Variable) x);
+        par.addLast((Variable) y);
+
+        LinkedList<SymbolicExpression> sequence = new LinkedList<SymbolicExpression>();
+        sequence.addLast(new Addition(x, y));
+        Sequence seq = new Sequence(sequence);
+
+        FunctionDeclaration func = new FunctionDeclaration(add, par, seq);
+
+        vars.put(add, func);
+
+        LinkedList<SymbolicExpression> args = new LinkedList<SymbolicExpression>();
+
+        args.addLast(new Constant(8));
+        args.addLast(new Constant(7));
+
+        FunctionCall call = new FunctionCall(add, args);
+
+        double result = visitor.evaluate(call, vars).getValue();
+
+        assertTrue(result == 15, "Expected: 15, Got: " + result);
     }
 }

@@ -19,13 +19,20 @@ public class ReassignmentCheckTests {
         assertFalse(visitor.checkReassignment(cond2));
     }
 
-    // @Test
-    // public void testScope() {
-    //     EvaluationVisitor visitor = new EvaluationVisitor();
+    @Test
+    public void testScope() {
+        EvaluationVisitor visitor = new EvaluationVisitor();
 
-    //     Assignment assign1 = new Assignment()
-    //     Addition add = new Addition();
+        Assignment x1 = new Assignment(new Constant(1), new Variable("x"));
+        Assignment x2 = new Assignment(new Constant(2), new Variable("x"));
+        Assignment z3 = new Assignment(new Constant(3), new Variable("z"));
+        Addition add = new Addition(x1, x2);
+        Addition sub = new Addition(x1, z3);
 
-    //     Scope scope1 = 
-    // }
+        Scope scope1 = new Scope(add);
+        Scope scope2 = new Scope(sub);
+
+        assertFalse(visitor.checkReassignment(scope1));
+        assertTrue(visitor.checkReassignment(scope2));
+    }
 }

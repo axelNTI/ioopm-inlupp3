@@ -28,6 +28,22 @@ Clear
 x
 y
 Clear
+function add(x, y)
+x+y
+end
+add(3,2)
+function factorial(n)
+n - 1 = m
+if n > 1 { factorial(m) * n } else { 1 }
+end
+factorial(4)
+function gcd(a, b)
+b - a = ba
+a - b = ab
+if a == b { a } else { if a < b { gcd(a, ba) } else { gcd (ab, b) } }
+end
+gcd(144, 24)
+gcd(144, 20)
 ( 3 + y ) * ( 10 * y )
 1 / (2 * y)
 -( 2 + y )

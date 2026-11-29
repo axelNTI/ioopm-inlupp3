@@ -38,4 +38,9 @@ public class FunctionDeclaration extends SymbolicExpression {
     public boolean isFunction() {
         return true;
     }
+
+    @Override 
+    public String toString() {
+        return "";
+    }
 }
