@@ -42,6 +42,11 @@ public class Variable extends Atom implements Comparable<Variable> {
     }
 
     @Override
+    public String getName() {
+        return this.identifier;
+    }
+
+    @Override
     public boolean isVariable() {
         return true;
     }

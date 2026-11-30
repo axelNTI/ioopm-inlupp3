@@ -48,6 +48,11 @@ public class FunctionDeclaration extends SymbolicExpression {
     }
 
     @Override
+    public String getName() {
+        return this.name.getName();
+    }
+
+    @Override
     public boolean equals(Object other) {
         if (other instanceof FunctionDeclaration o) {
             return equals(o);

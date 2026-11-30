@@ -36,6 +36,11 @@ public class FunctionCall extends SymbolicExpression {
     }
 
     @Override
+    public java.lang.String getName() {
+        return this.name.getName();
+    }
+
+    @Override
     public boolean equals(Object other) {
         if (other instanceof FunctionCall o) {
             return equals(o);
