@@ -3,11 +3,11 @@ package org.ioopm.calculator.ast;
 import java.util.LinkedList;
 import java.util.Iterator;
 
-public class NamedConstantChecker implements Visitor {
+public class NamedConstantChecker implements Visitor<Void> {
     protected LinkedList<String> exceptions;
 
     @Override
-    public SymbolicExpression visit(Addition n) {
+    public Void visit(Addition n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -15,7 +15,7 @@ public class NamedConstantChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Assignment n) {
+    public Void visit(Assignment n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -27,24 +27,24 @@ public class NamedConstantChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Clear n) {
+    public Void visit(Clear n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Constant n) {
+    public Void visit(Constant n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Cos n) {
+    public Void visit(Cos n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Division n) {
+    public Void visit(Division n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -52,21 +52,21 @@ public class NamedConstantChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Exp n) {
+    public Void visit(Exp n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Log n) {
+    public Void visit(Log n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Multiplication n) {
+    public Void visit(Multiplication n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -74,26 +74,26 @@ public class NamedConstantChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Negation n) {
+    public Void visit(Negation n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Quit n) {
+    public Void visit(Quit n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Sin n) {
+    public Void visit(Sin n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Subtraction n) {
+    public Void visit(Subtraction n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -101,29 +101,29 @@ public class NamedConstantChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Variable n) {
+    public Void visit(Variable n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Vars n) {
+    public Void visit(Vars n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(NamedConstant n) {
+    public Void visit(NamedConstant n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Scope n) {
+    public Void visit(Scope n) {
         n.getExpr().accept(this);
 
         return null;
     }
 
     @Override 
-    public SymbolicExpression visit(Conditional n) {
+    public Void visit(Conditional n) {
         n.getFirstIdentifier().accept(this);
         n.getSecondIdentifier().accept(this);
         n.getFirstScope().accept(this);
@@ -133,18 +133,18 @@ public class NamedConstantChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(FunctionDeclaration n) {
+    public Void visit(FunctionDeclaration n) {
         n.getSequence().accept(this);
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(FunctionCall n) {
+    public Void visit(FunctionCall n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Sequence n) {
+    public Void visit(Sequence n) {
         LinkedList<SymbolicExpression> seq = n.getExpressions();
 
         for (Iterator<SymbolicExpression> iter = seq.iterator(); iter.hasNext();) {
