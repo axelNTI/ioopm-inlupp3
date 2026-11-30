@@ -26,4 +26,17 @@ public class Scope extends SymbolicExpression {
     public int getPriority() {
         return expr.priority;
     }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Scope o) {
+            return equals(o);
+        }
+
+        return false;
+    }
+
+    public boolean equals(Scope other) {
+        return this.expr.equals(other.expr);
+    }
 }

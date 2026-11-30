@@ -34,4 +34,17 @@ public class FunctionCall extends SymbolicExpression {
         List<String> args = this.arguments.stream().map(SymbolicExpression::toString).collect(Collectors.toList());
         return "%s(%s)".formatted(name, String.join(", ", args));
     }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof FunctionCall o) {
+            return equals(o);
+        }
+    
+        return false;
+    }
+
+    public boolean equals(FunctionCall other) {
+        return this.name.equals(other.name) && this.arguments.equals(other.arguments);
+    }
 }

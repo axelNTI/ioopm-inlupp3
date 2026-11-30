@@ -46,4 +46,19 @@ public class FunctionDeclaration extends SymbolicExpression {
         List<String> args = this.parameters.stream().map(SymbolicExpression::toString).collect(Collectors.toList());
         return "%s(%s)".formatted(name, String.join(", ", args));
     }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof FunctionDeclaration o) {
+            return equals(o);
+        }
+
+        return false;
+    }
+
+    public boolean equals(FunctionDeclaration other) {
+        return this.name.equals(other.name)
+            && this.parameters.equals(other.parameters)
+            && this.sequence.equals(other.sequence);
+    }
 }
