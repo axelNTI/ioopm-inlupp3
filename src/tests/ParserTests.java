@@ -164,4 +164,80 @@ public class ParserTests {
             assert false : e;
         }
     }
+
+    @Test
+    public void testScope() {
+        try {
+            CalculatorParser parser = new CalculatorParser();
+            String input;
+            SymbolicExpression output;
+
+            input = "{ 3 }";
+
+            output = parser.parse(input);
+
+            assertInstanceOf(Scope.class, output, "%s does not parse to Scope".formatted(input));
+
+        } catch (Exception e) {
+            assert false : e;
+        }
+    }
+
+    @Test
+    public void testConditional() {
+        try {
+            CalculatorParser parser = new CalculatorParser();
+            String input;
+            SymbolicExpression output;
+
+            input = "if 3 > 1 { 3 } else { 1 }";
+
+            output = parser.parse(input);
+
+            assertInstanceOf(Conditional.class, output, "%s does not parse to Scope".formatted(input));
+        } catch (Exception e) {
+            assert false : e;
+        }
+    }
+
+    @Test
+    public void testFunction() {
+        try {
+            CalculatorParser parser = new CalculatorParser();
+            String input;
+            SymbolicExpression output;
+
+            input = "function factorial(n)";
+
+            output = parser.parse(input);
+
+            assertNull(output);
+
+            input = "n - 1 = m";
+
+            output = parser.parse(input);
+
+            assertNull(output);
+
+            input = "if n > 1 { factorial(m) * n } else { 1 }";
+
+            output = parser.parse(input);
+
+            assertNull(output);
+
+            input = "end";
+
+            output = parser.parse(input);
+
+            assertInstanceOf(FunctionDeclaration.class, output, "%s does not parse to FunctionDeclaration".formatted(input));
+
+            input = "factorial(5)";
+
+            output = parser.parse(input);
+
+            assertInstanceOf(FunctionCall.class, output, "%s does not parse to FunctionCall".formatted(input));
+        } catch (Exception e) {
+            assert false : e;
+        }
+    }
 }
