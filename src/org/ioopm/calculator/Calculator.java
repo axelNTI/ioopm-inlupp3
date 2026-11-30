@@ -21,7 +21,7 @@ public class Calculator {
                 SymbolicExpression expr;
                 do {
                     String input = sc.nextLine();
-                    expr = parser.parse(input, vars);
+                    expr = parser.parse(input);
                 } while (expr == null);
 
                 if (expr.isCommand()) {

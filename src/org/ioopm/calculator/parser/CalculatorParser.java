@@ -13,7 +13,6 @@ import java.util.*;
  */
 public class CalculatorParser {
     private StreamTokenizer st;
-    private Environment vars;
     private static char MULTIPLY = '*';
     private static char ADDITION = '+';
     private static char SUBTRACTION = '-';
@@ -27,11 +26,6 @@ public class CalculatorParser {
     private static char ASSIGNMENT = '=';
     private static String IF = "if";
     private static String ELSE = "else";
-    private static String LT = "<";
-    private static String GT = ">";
-    private static String LTE = "<=";
-    private static String GTE = ">=";
-    private static String EQ = "==";
     private static String FUNCTION = "function";
     private static String END = "end";
 
@@ -62,10 +56,9 @@ public class CalculatorParser {
      * @return a SymbolicExpression to be evaluated
      * @throws IOException by nextToken() if it reads invalid input
      */
-    public SymbolicExpression parse(String inputString, Environment vars) throws IOException {
+    public SymbolicExpression parse(String inputString) throws IOException {
         try {
             this.st = new StreamTokenizer(new StringReader(inputString)); // reads from inputString via stringreader.
-            this.vars = vars;
             this.st.ordinaryChar('-');
             this.st.ordinaryChar('/');
             this.st.eolIsSignificant(true);

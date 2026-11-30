@@ -11,13 +11,12 @@ public class ParserTests {
     public void testAtomExpression() {
         try {
             CalculatorParser parser = new CalculatorParser();
-            Environment vars = new Environment();
             String input;
             SymbolicExpression output;
 
             input = "3";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Constant, "Output not constant");
 
@@ -25,7 +24,7 @@ public class ParserTests {
 
             input = "x";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Variable, "Output not variable");
 
@@ -33,7 +32,7 @@ public class ParserTests {
 
             input = "pi";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof NamedConstant, "Output not Named Constant");
 
@@ -47,13 +46,12 @@ public class ParserTests {
     public void testCommandExpression() {
         try {
             CalculatorParser parser = new CalculatorParser();
-            Environment vars = new Environment();
             String input;
             SymbolicExpression output;
 
             input = "Quit";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output.isCommand(), "Output not command");
 
@@ -61,7 +59,7 @@ public class ParserTests {
 
             input = "Vars";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output.isCommand(), "Output not command");
 
@@ -69,7 +67,7 @@ public class ParserTests {
 
             input = "Clear";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output.isCommand(), "Output not command");
 
@@ -83,43 +81,42 @@ public class ParserTests {
     public void testUnaryExpression() {
         try {
             CalculatorParser parser = new CalculatorParser();
-            Environment vars = new Environment();
             String input;
             SymbolicExpression output;
 
             input = "Sin(3)";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Sin, "Output not Sin");
 
             input = "Cos(3)";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Cos, "Output not Cos");
 
             input = "Log(3)";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Log, "Output not Log");
 
             input = "Exp(3)";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Exp, "Output not Exp");
 
             input = "Neg(3)";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Negation, "Output not Negation");
 
             input = "-3";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Negation, "Output not Negation");
         } catch (Exception e) {
@@ -131,37 +128,36 @@ public class ParserTests {
     public void testBinaryExpression() {
         try {
             CalculatorParser parser = new CalculatorParser();
-            Environment vars = new Environment();
             String input;
             SymbolicExpression output;
 
             input = "2 + 3";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Addition, "Output not Addition");
 
             input = "3 - 2";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Subtraction, "Output not Subtraction");
 
             input = "3 * 4";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Multiplication, "Output not Multiplication");
 
             input = "7 / 4";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Division, "Output not Division");
 
             input = "3 = x";
 
-            output = parser.parse(input, vars);
+            output = parser.parse(input);
 
             assertTrue(output instanceof Assignment, "Output not Assignment");
         } catch (Exception e) {
