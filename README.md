@@ -1,4 +1,4 @@
-# Inlupp 3: Calculator
+# Inlupp 3 & 4: Calculator
 
 ## Running the program
 
