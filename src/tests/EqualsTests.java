@@ -70,7 +70,7 @@ public class EqualsTests {
     }
 
     @Test
-    public void testFunction() {
+    public void testFunctionDeclaration() {
         LinkedList<Variable> parameters1 = new LinkedList<Variable>();
         parameters1.addLast(new Variable("x"));
         parameters1.addLast(new Variable("y"));
@@ -91,6 +91,30 @@ public class EqualsTests {
         LinkedList<SymbolicExpression> sequence3 = new LinkedList<SymbolicExpression>();
         sequence3.addLast(new Addition(new Variable("y"), new Variable("x")));
         SymbolicExpression expr3 = new FunctionDeclaration(new Variable("add"), parameters3, new Sequence(sequence3));
+
+        assertTrue(expr1.equals(expr2));
+
+        assertFalse(expr1.equals(expr3));
+
+        assertFalse(expr2.equals(expr3));
+    }
+
+    @Test
+    public void testFunctionCall() {
+        LinkedList<SymbolicExpression> arguments1 = new LinkedList<SymbolicExpression>();
+        arguments1.addLast(new Constant(3));
+        arguments1.addLast(new Constant(2));
+        SymbolicExpression expr1 = new FunctionCall(new Variable("add"), arguments1);
+
+        LinkedList<SymbolicExpression> arguments2 = new LinkedList<SymbolicExpression>();
+        arguments2.addLast(new Constant(3));
+        arguments2.addLast(new Constant(2));
+        SymbolicExpression expr2 = new FunctionCall(new Variable("add"), arguments2);
+
+        LinkedList<SymbolicExpression> arguments3 = new LinkedList<SymbolicExpression>();
+        arguments3.addLast(new Constant(2));
+        arguments3.addLast(new Constant(3));
+        SymbolicExpression expr3 = new FunctionCall(new Variable("add"), arguments3);
 
         assertTrue(expr1.equals(expr2));
 
