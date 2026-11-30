@@ -28,11 +28,11 @@
 ? x
 ? 1.0
 ? Cleared variables
-? 
+? add(x, y)
 ? 5.0
-? 
+? factorial(n)
 ? 24.0
-? 
+? gcd(a, b)
 ? 24.0
 ? 4.0
 ? ( 3.0 + y ) * 10.0 * y

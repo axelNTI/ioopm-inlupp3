@@ -1,6 +1,8 @@
 package org.ioopm.calculator.ast;
 
 import java.util.LinkedList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class FunctionCall extends SymbolicExpression {
     private Variable name;
@@ -25,5 +27,11 @@ public class FunctionCall extends SymbolicExpression {
     @Override
     public <T> T accept(Visitor<T> v) {
         return v.visit(this);
+    }
+
+    @Override
+    public String toString() {
+        List<String> args = this.arguments.stream().map(SymbolicExpression::toString).collect(Collectors.toList());
+        return "%s(%s)".formatted(name, String.join(", ", args));
     }
 }

@@ -39,4 +39,9 @@ public class Conditional extends SymbolicExpression {
     public <T> T accept(Visitor<T> v) {
         return v.visit(this);
     }
+
+    @Override
+    public String toString() {
+        return "if %s %s %s { %s } else { %s }".formatted(identifier1, op, identifier2, scope1, scope2);
+    }
 }

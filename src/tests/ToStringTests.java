@@ -1,6 +1,9 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.LinkedList;
+
 import org.junit.jupiter.api.*;
 
 import org.ioopm.calculator.ast.*;
@@ -106,6 +109,61 @@ public class ToStringTests {
         actual = new Negation(new Addition(new Constant(2), new Constant(3)));
 
         expected = "-( 2.0 + 3.0 )";
+
+        assertEquals(expected, actual.toString());
+    }
+
+    @Test
+    public void testScope() {
+        SymbolicExpression actual;
+        String expected;
+
+        actual = new Scope(new Constant(3));
+
+        expected = "3.0";
+
+        assertEquals(expected, actual.toString());
+    }
+
+    @Test
+    public void testConditional() {
+        SymbolicExpression actual;
+        String expected;
+
+        actual = new Conditional(
+                new Constant(3),
+                new Constant(1),
+                ">",
+                new Scope(new Constant(3)),
+                new Scope(new Constant(1)));
+
+        expected = "if 3.0 > 1.0 { 3.0 } else { 1.0 }";
+
+        assertEquals(expected, actual.toString());
+    }
+
+    @Test
+    public void testFunction() {
+        SymbolicExpression actual;
+        String expected;
+
+        LinkedList<Variable> parameters = new LinkedList<Variable>();
+        parameters.addLast(new Variable("x"));
+        parameters.addLast(new Variable("y"));
+        LinkedList<SymbolicExpression> sequence = new LinkedList<SymbolicExpression>();
+        sequence.addLast(new Addition(new Variable("x"), new Variable("y")));
+        actual = new FunctionDeclaration(new Variable("add"), parameters, new Sequence(sequence));
+
+        expected = "add(x, y)";
+
+        assertEquals(expected, actual.toString());
+
+        LinkedList<SymbolicExpression> arguments = new LinkedList<SymbolicExpression>();
+        arguments.addLast(new Constant(3));
+        arguments.addLast(new Constant(2));
+        actual = new FunctionCall(new Variable("add"), arguments);
+
+        expected = "add(3.0, 2.0)";
 
         assertEquals(expected, actual.toString());
     }
