@@ -3,7 +3,7 @@ package org.ioopm.calculator.ast;
 import java.util.Iterator;
 import java.util.LinkedList;
 
-public class EvaluationVisitor implements Visitor {
+public class EvaluationVisitor implements Visitor<SymbolicExpression> {
     private EnvironmentStack env = null;
     private NamedConstantChecker checker = new NamedConstantChecker();
     private ReassignmentChecker reassignmentChecker = new ReassignmentChecker();

@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Stack;
 
-public class FunctionChecker implements Visitor {
+public class FunctionChecker implements Visitor<Void> {
 
     private boolean checkingFunctionDeclaration = false;
     private boolean checkingFunctionCall = false;
@@ -16,7 +16,7 @@ public class FunctionChecker implements Visitor {
     protected EnvironmentStack env;
 
     @Override
-    public SymbolicExpression visit(Addition n) {
+    public Void visit(Addition n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -24,7 +24,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Assignment n) {
+    public Void visit(Assignment n) {
         if (checkingFunctionCall) {
             this.definedVariables.put((Variable) n.rhs(), null);
         }
@@ -36,7 +36,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Clear n) {
+    public Void visit(Clear n) {
         if (checkingFunctionDeclaration) {
             System.out.println("Can not execute commands within the body of a function");
             this.error = true;
@@ -46,19 +46,19 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Constant n) {
+    public Void visit(Constant n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Cos n) {
+    public Void visit(Cos n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Division n) {
+    public Void visit(Division n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -66,21 +66,21 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Exp n) {
+    public Void visit(Exp n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Log n) {
+    public Void visit(Log n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Multiplication n) {
+    public Void visit(Multiplication n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -88,14 +88,14 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Negation n) {
+    public Void visit(Negation n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Quit n) {
+    public Void visit(Quit n) {
         if (checkingFunctionDeclaration) {
             System.out.println("Can not execute commands within the body of a function");
             this.error = true;
@@ -105,14 +105,14 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Sin n) {
+    public Void visit(Sin n) {
         n.primary().accept(this);
 
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Subtraction n) {
+    public Void visit(Subtraction n) {
         n.lhs().accept(this);
         n.rhs().accept(this);
 
@@ -120,7 +120,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Variable n) {
+    public Void visit(Variable n) {
         if (checkingFunctionCall && !this.env.containsKey(n) && !this.definedVariables.containsKey(n)) {
             System.out.println("Undefined variable in function body");
             this.error = true;
@@ -129,7 +129,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Vars n) {
+    public Void visit(Vars n) {
         if (checkingFunctionDeclaration) {
             System.out.println("Can not execute commands within the body of a function");
             this.error = true;
@@ -139,12 +139,12 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(NamedConstant n) {
+    public Void visit(NamedConstant n) {
         return null;
     }
 
     @Override
-    public SymbolicExpression visit(Scope n) {
+    public Void visit(Scope n) {
         this.definedVariables.pushEnvironment();
         n.getExpr().accept(this);
         this.definedVariables.popEnvironment();
@@ -152,7 +152,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Conditional n) {
+    public Void visit(Conditional n) {
         n.getFirstIdentifier().accept(this);
         n.getSecondIdentifier().accept(this);
         n.getFirstScope().accept(this);
@@ -162,7 +162,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(FunctionDeclaration n) {
+    public Void visit(FunctionDeclaration n) {
         this.checkingFunctionDeclaration = true;
         this.currentlyEvaluatingFunction.push(n);
 
@@ -183,7 +183,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(FunctionCall n) {
+    public Void visit(FunctionCall n) {
         this.checkingFunctionCall = true;
         this.definedVariables.pushEnvironment();
 
@@ -224,7 +224,7 @@ public class FunctionChecker implements Visitor {
     }
 
     @Override
-    public SymbolicExpression visit(Sequence n) {
+    public Void visit(Sequence n) {
         if (this.checkedSequences.contains(n)) {
             return null;
         }

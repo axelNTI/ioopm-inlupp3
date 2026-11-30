@@ -1,25 +1,25 @@
 package org.ioopm.calculator.ast;
 
-public interface Visitor {
-    public SymbolicExpression visit(Addition n);
-    public SymbolicExpression visit(Assignment n);
-    public SymbolicExpression visit(Clear n);
-    public SymbolicExpression visit(Constant n);
-    public SymbolicExpression visit(Cos n);
-    public SymbolicExpression visit(Division n);
-    public SymbolicExpression visit(Exp n);
-    public SymbolicExpression visit(Log n);
-    public SymbolicExpression visit(Multiplication n);
-    public SymbolicExpression visit(Negation n);
-    public SymbolicExpression visit(Quit n);
-    public SymbolicExpression visit(Sin n);
-    public SymbolicExpression visit(Subtraction n);
-    public SymbolicExpression visit(Variable n);
-    public SymbolicExpression visit(Vars n);
-    public SymbolicExpression visit(NamedConstant n);
-    public SymbolicExpression visit(Scope n);
-    public SymbolicExpression visit(Conditional n);
-    public SymbolicExpression visit(FunctionDeclaration n);
-    public SymbolicExpression visit(FunctionCall n);
-    public SymbolicExpression visit(Sequence n);
+public interface Visitor<T> {
+    public T visit(Addition n);
+    public T visit(Assignment n);
+    public T visit(Clear n);
+    public T visit(Constant n);
+    public T visit(Cos n);
+    public T visit(Division n);
+    public T visit(Exp n);
+    public T visit(Log n);
+    public T visit(Multiplication n);
+    public T visit(Negation n);
+    public T visit(Quit n);
+    public T visit(Sin n);
+    public T visit(Subtraction n);
+    public T visit(Variable n);
+    public T visit(Vars n);
+    public T visit(NamedConstant n);
+    public T visit(Scope n);
+    public T visit(Conditional n);
+    public T visit(FunctionDeclaration n);
+    public T visit(FunctionCall n);
+    public T visit(Sequence n);
 }

@@ -30,7 +30,7 @@ public abstract class SymbolicExpression {
         throw new RuntimeException("Tried to run execute on non-commands");
     } 
 
-    public abstract SymbolicExpression accept(Visitor v);
+    public abstract <T> T accept(Visitor<T> v);
 
     public boolean isNamedConstant() {
         return false;
