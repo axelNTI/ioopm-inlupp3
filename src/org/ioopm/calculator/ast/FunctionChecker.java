@@ -228,6 +228,11 @@ public class FunctionChecker implements Visitor<Void> {
         if (this.checkedSequences.contains(n)) {
             return null;
         }
+
+        if (n.getExpressions().size() == 0) {
+            System.out.println("Function body can not be empty");
+            this.error = true;
+        }
         
         this.checkedSequences.add(n);
         
