@@ -99,11 +99,11 @@ public class CalculatorParser {
     private SymbolicExpression statement() throws IOException {
         SymbolicExpression result;
         this.st.nextToken(); // kollar pÃ¥ nÃ¤sta token som ligger pÃ¥ strÃ¶mmen
-        if (this.st.ttype == this.st.TT_EOF) {
+        if (this.st.ttype == StreamTokenizer.TT_EOF) {
             throw new SyntaxErrorException("Error: Expected an expression");
         }
 
-        if (this.st.ttype == this.st.TT_WORD) { // vilken typ det senaste tecken vi lÃ¤ste in hade.
+        if (this.st.ttype == StreamTokenizer.TT_WORD) { // vilken typ det senaste tecken vi lÃ¤ste in hade.
             if (this.st.sval.equals("Quit") || this.st.sval.equals("Vars") || this.st.sval.equals("Clear")) { // sval =
                                                                                                               // string
                                                                                                               // Variable
@@ -115,8 +115,8 @@ public class CalculatorParser {
             result = assignment(); // om inte == word, gÃ¥ till assignment Ã¤ndÃ¥ (kan vara tt_number)
         }
 
-        if (this.st.nextToken() != this.st.TT_EOF) { // token should be an end of stream token if we are done
-            if (this.st.ttype == this.st.TT_WORD) {
+        if (this.st.nextToken() != StreamTokenizer.TT_EOF) { // token should be an end of stream token if we are done
+            if (this.st.ttype == StreamTokenizer.TT_WORD) {
                 throw new SyntaxErrorException("Error: Unexpected '" + this.st.sval + "'");
             } else {
                 throw new SyntaxErrorException("Error: Unexpected '" + String.valueOf((char) this.st.ttype) + "'");
@@ -152,9 +152,9 @@ public class CalculatorParser {
     private SymbolicExpression ifStatement() throws IOException {
         this.st.nextToken();
         SymbolicExpression identifier1;
-        if (this.st.ttype == this.st.TT_WORD) {
+        if (this.st.ttype == StreamTokenizer.TT_WORD) {
             identifier1 = new Variable(this.st.sval);
-        } else if (this.st.ttype == this.st.TT_NUMBER) {
+        } else if (this.st.ttype == StreamTokenizer.TT_NUMBER) {
             identifier1 = new Constant(this.st.nval);
         } else {
             throw new SyntaxErrorException(
@@ -166,9 +166,9 @@ public class CalculatorParser {
 
         SymbolicExpression identifier2;
 
-        if (this.st.ttype == this.st.TT_WORD) {
+        if (this.st.ttype == StreamTokenizer.TT_WORD) {
             identifier2 = new Variable(this.st.sval);
-        } else if (this.st.ttype == this.st.TT_NUMBER) {
+        } else if (this.st.ttype == StreamTokenizer.TT_NUMBER) {
             identifier2 = new Constant(this.st.nval);
         } else {
             throw new SyntaxErrorException(
@@ -240,9 +240,9 @@ public class CalculatorParser {
         this.st.nextToken();
         while (this.st.ttype == ASSIGNMENT) {
             this.st.nextToken();
-            if (this.st.ttype == this.st.TT_NUMBER) {
+            if (this.st.ttype == StreamTokenizer.TT_NUMBER) {
                 throw new SyntaxErrorException("Error: Numbers cannot be used as a variable name");
-            } else if (this.st.ttype != this.st.TT_WORD) {
+            } else if (this.st.ttype != StreamTokenizer.TT_WORD) {
                 throw new SyntaxErrorException("Error: Not a valid assignment of a variable"); // this handles faulty
                                                                                                // inputs after the equal
                                                                                                // sign eg. 1 = (x etc
@@ -287,9 +287,9 @@ public class CalculatorParser {
                         break;
                     }
 
-                    if (this.st.ttype == this.st.TT_WORD) {
+                    if (this.st.ttype == StreamTokenizer.TT_WORD) {
                         arguments.addLast(new Variable(this.st.sval));
-                    } else if (this.st.ttype == this.st.TT_NUMBER) {
+                    } else if (this.st.ttype == StreamTokenizer.TT_NUMBER) {
                         arguments.addLast(new Constant(this.st.nval));
                     } else {
                         throw new SyntaxErrorException("Invalid function arguments");
@@ -377,15 +377,15 @@ public class CalculatorParser {
      */
     private SymbolicExpression primary() throws IOException {
         SymbolicExpression result;
-        if (this.st.ttype == this.st.TT_WORD && this.st.sval.equals(IF)) {
+        if (this.st.ttype == StreamTokenizer.TT_WORD && this.st.sval.equals(IF)) {
             result = ifStatement();
-        } else if (this.st.ttype == this.st.TT_WORD && this.st.sval.equals(FUNCTION)) {
+        } else if (this.st.ttype == StreamTokenizer.TT_WORD && this.st.sval.equals(FUNCTION)) {
             if (this.functionMode) {
                 throw new SyntaxErrorException("Can not declare function inside other function");
             }
             this.functionMode = true;
             result = function();
-        } else if (this.st.ttype == this.st.TT_WORD && this.st.sval.equals(END)) {
+        } else if (this.st.ttype == StreamTokenizer.TT_WORD && this.st.sval.equals(END)) {
             if (!this.functionMode) {
                 throw new SyntaxErrorException("Can not end a function without starting it.");
             }
@@ -408,7 +408,7 @@ public class CalculatorParser {
             }
         } else if (this.st.ttype == NEGATION) {
             result = unary();
-        } else if (this.st.ttype == this.st.TT_WORD) {
+        } else if (this.st.ttype == StreamTokenizer.TT_WORD) {
             if (st.sval.equals(SIN) ||
                     st.sval.equals(COS) ||
                     st.sval.equals(EXP) ||
@@ -429,7 +429,7 @@ public class CalculatorParser {
     private SymbolicExpression function() throws IOException {
         this.st.nextToken();
 
-        if (this.st.ttype != this.st.TT_WORD) {
+        if (this.st.ttype != StreamTokenizer.TT_WORD) {
             throw new SyntaxErrorException("Function definition must have a name");
         }
 
@@ -497,7 +497,7 @@ public class CalculatorParser {
      */
     private SymbolicExpression number() throws IOException {
         this.st.nextToken();
-        if (this.st.ttype == this.st.TT_NUMBER) {
+        if (this.st.ttype == StreamTokenizer.TT_NUMBER) {
             return new Constant(this.st.nval);
         } else {
             throw new SyntaxErrorException("Error: Expected number");
