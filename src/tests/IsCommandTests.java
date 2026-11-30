@@ -1,5 +1,7 @@
 package tests;
 
+import java.util.LinkedList;
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.ioopm.calculator.ast.*;
@@ -22,6 +24,17 @@ public class IsCommandTests {
         SymbolicExpression namedConstant = new NamedConstant("Answer", 42.0);
         SymbolicExpression variable = new Variable("y");
 
+        SymbolicExpression scope = new Scope(new Constant(1));
+        SymbolicExpression conditional = new Conditional(new Constant(1), new Constant(2), "==", new Scope(new Constant(1)), new Scope(new Constant(2)));
+        
+        LinkedList<SymbolicExpression> seq = new LinkedList<SymbolicExpression>();
+        seq.addLast(new Constant(1));
+        LinkedList<SymbolicExpression> args = new LinkedList<SymbolicExpression>();
+        LinkedList<Variable> par = new LinkedList<Variable>();
+        
+        SymbolicExpression funcDec = new FunctionDeclaration((Variable) variable, par, new Sequence(seq));
+        SymbolicExpression funcCall = new FunctionCall((Variable) variable, args);
+
         SymbolicExpression clear = Clear.instance();
         SymbolicExpression quit = Quit.instance();
         SymbolicExpression vars = Vars.instance();
@@ -39,6 +52,11 @@ public class IsCommandTests {
         assertFalse(constant.isCommand(), "Constant should not be a command");
         assertFalse(namedConstant.isCommand(), "NamedConstant should not be a command");
         assertFalse(variable.isCommand(), "Variable should not be a command");
+
+        assertFalse(scope.isCommand(), "Scope should not be a command");
+        assertFalse(conditional.isCommand(), "Conditional should not be a command");
+        assertFalse(funcDec.isCommand(), "FunctionDeclaration should not be a command");
+        assertFalse(funcCall.isCommand(), "FunctionCall should not be a command");
 
         assertTrue(clear.isCommand(), "Clear should be a command");
         assertTrue(quit.isCommand(), "Quit should be a command");

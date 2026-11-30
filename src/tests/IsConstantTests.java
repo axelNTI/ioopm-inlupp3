@@ -1,6 +1,9 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.LinkedList;
+
 import org.junit.jupiter.api.*;
 
 import org.ioopm.calculator.ast.*;
@@ -25,6 +28,17 @@ public class IsConstantTests {
         SymbolicExpression quit = Quit.instance();
         SymbolicExpression vars = Vars.instance();
 
+        SymbolicExpression scope = new Scope(new Constant(1));
+        SymbolicExpression conditional = new Conditional(new Constant(1), new Constant(2), "==", new Scope(new Constant(1)), new Scope(new Constant(2)));
+        
+        LinkedList<SymbolicExpression> seq = new LinkedList<SymbolicExpression>();
+        seq.addLast(new Constant(1));
+        LinkedList<SymbolicExpression> args = new LinkedList<SymbolicExpression>();
+        LinkedList<Variable> par = new LinkedList<Variable>();
+        
+        SymbolicExpression funcDec = new FunctionDeclaration((Variable) variable, par, new Sequence(seq));
+        SymbolicExpression funcCall = new FunctionCall((Variable) variable, args);
+
         SymbolicExpression constant = new Constant(5);
 
         assertFalse(assignment.isConstant());
@@ -42,6 +56,11 @@ public class IsConstantTests {
         assertFalse(clear.isConstant());
         assertFalse(quit.isConstant());
         assertFalse(vars.isConstant());
+
+        assertFalse(scope.isConstant(), "Scope should not be a constant");
+        assertFalse(conditional.isConstant(), "Conditional should not be a constant");
+        assertFalse(funcDec.isConstant(), "FunctionDeclaration should not be a constant");
+        assertFalse(funcCall.isConstant(), "FunctionCall should not be a constant");
 
         assertTrue(constant.isConstant());
     }
