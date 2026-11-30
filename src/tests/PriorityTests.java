@@ -1,6 +1,9 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.LinkedList;
+
 import org.junit.jupiter.api.*;
 
 import org.ioopm.calculator.ast.*;
@@ -28,6 +31,11 @@ public class PriorityTests {
         SymbolicExpression namedConstant = new NamedConstant("Answer", 42.0);
         SymbolicExpression variable = new Variable("y");
 
+        LinkedList<SymbolicExpression> arguments = new LinkedList<SymbolicExpression>();
+        arguments.addLast(new Constant(3));
+        arguments.addLast(new Constant(2));
+        SymbolicExpression functionCall = new FunctionCall(new Variable("add"), arguments);
+
         assertTrue(assignment.getPriority() < addition.getPriority());
 
         assertTrue(addition.getPriority() == subtraction.getPriority());
@@ -43,6 +51,8 @@ public class PriorityTests {
         assertTrue(exp.getPriority() == log.getPriority());
 
         assertTrue(log.getPriority() == sin.getPriority());
+
+        assertTrue(functionCall.getPriority() == log.getPriority());
 
         assertTrue(log.getPriority() < negation.getPriority());
 

@@ -10,6 +10,7 @@ public class FunctionCall extends SymbolicExpression {
 
     public FunctionCall(Variable identifier, LinkedList<SymbolicExpression> args) {
         this.name = new Variable(identifier.toString());
+        this.priority = 90;
         this.arguments = new LinkedList<SymbolicExpression>();
         for (SymbolicExpression expr : args) {
             this.arguments.addLast(expr);
