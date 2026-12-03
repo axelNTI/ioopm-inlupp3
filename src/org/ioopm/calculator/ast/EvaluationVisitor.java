@@ -278,10 +278,10 @@ public class EvaluationVisitor implements Visitor<SymbolicExpression> {
         LinkedList<Variable> parameters = function.getParameters();
         LinkedList<SymbolicExpression> arguments = n.getArguments();
 
-        Iterator<SymbolicExpression> iter2 = arguments.iterator();
-        for (Iterator<Variable> iter = parameters.iterator(); iter.hasNext();) {
-            Variable par = iter.next();
-            SymbolicExpression arg = iter2.next().accept(this);
+        Iterator<SymbolicExpression> iterArgs = arguments.iterator();
+        for (Iterator<Variable> iterParams = parameters.iterator(); iterParams.hasNext();) {
+            Variable par = iterParams.next();
+            SymbolicExpression arg = iterArgs.next().accept(this);
 
             if (!(arg instanceof Constant)) {
                 throw new IllegalAssignmentException("Can't use undefined variable as argument");
