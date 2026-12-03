@@ -226,27 +226,27 @@ public class EvaluationVisitor implements Visitor<SymbolicExpression> {
         double id2 = ((Constant) n.getSecondIdentifier().accept(this)).getValue();
         String op = n.getOperator();
         // rename
-        boolean bool = false;
+        boolean conditionalResult = false;
 
         switch (op) {
             case "<":
-                bool = id1 < id2;
+                conditionalResult = id1 < id2;
                 break;
             case ">":
-                bool = id1 > id2;
+                conditionalResult = id1 > id2;
                 break;
             case "<=":
-                bool = id1 <= id2;
+                conditionalResult = id1 <= id2;
                 break;
             case ">=":
-                bool = id1 >= id2;
+                conditionalResult = id1 >= id2;
                 break;
             case "==":
-                bool = id1 == id2;
+                conditionalResult = id1 == id2;
                 break;
         }
 
-        if (bool) {
+        if (conditionalResult) {
             return n.getFirstScope().accept(this);
         }
         return n.getSecondScope().accept(this);
