@@ -127,7 +127,9 @@ public class EvaluationVisitor implements Visitor<SymbolicExpression> {
             return new Sin(arg);
         }
 
-        return new Constant(Math.sin(arg.getValue()));
+        double value = Math.round(Math.sin(arg.getValue()) * 1E5) / 1E5;
+
+        return new Constant(value);
     }
 
     public SymbolicExpression visit(Cos n) {
@@ -138,7 +140,9 @@ public class EvaluationVisitor implements Visitor<SymbolicExpression> {
             return new Cos(arg);
         }
 
-        return new Constant(Math.cos(arg.getValue()));
+        double value = Math.round(Math.cos(arg.getValue()) * 1E5) / 1E5;
+
+        return new Constant(value);
     }
 
     public SymbolicExpression visit(Exp n) {
