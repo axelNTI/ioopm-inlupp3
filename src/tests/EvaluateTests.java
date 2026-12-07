@@ -143,7 +143,7 @@ public class EvaluateTests {
         double result1 = visitor.evaluate(cos1, vars).getValue();
         double resultNeg = visitor.evaluate(cosNeg, vars).getValue();
 
-        assertTrue(result0 == Math.cos(Math.PI/2), "Expected: 0, Got: " + result0);
+        assertTrue(result0 == 0, "Expected: 0, Got: " + result0);
         assertTrue(result1 == 1, "Expected: 1, Got: " + result1);
         assertTrue(resultNeg == Math.cos(Math.PI), "Expected: -1, Got: " + resultNeg);
     }
